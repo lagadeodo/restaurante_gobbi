@@ -8,6 +8,9 @@ const AUTH_REMEMBER_DURATION = 2592000;
 function auth_cookie_options(int $expires): array
 {
   $scriptDirectory = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
+  if (basename($scriptDirectory) === 'forms') {
+    $scriptDirectory = dirname($scriptDirectory);
+  }
   $path = rtrim($scriptDirectory, '/');
 
   return [
@@ -93,7 +96,7 @@ function auth_current_user(PDO $pdo): ?array
   $validator = strtolower($matches[2]);
   $now = gmdate('Y-m-d H:i:s');
   $statement = $pdo->prepare("
-    SELECT t.validator_hash, u.id_utilizador, u.nome, u.email
+    SELECT t.validator_hash, u.id_utilizador, u.nome, u.email, u.eh_admin
     FROM TOKEN_SESSAO t
     JOIN UTILIZADOR u ON u.id_utilizador = t.id_utilizador
     WHERE t.selector = :selector AND t.expira_em > :now
@@ -126,6 +129,7 @@ function auth_current_user(PDO $pdo): ?array
     'id' => (int) $user['id_utilizador'],
     'nome' => $user['nome'],
     'email' => $user['email'],
+    'eh_admin' => (int) $user['eh_admin'],
   ];
   setcookie(AUTH_REMEMBER_COOKIE, $selector . ':' . $newValidator, auth_cookie_options($expiresAt));
 
@@ -152,7 +156,10 @@ function auth_end_session(PDO $pdo): void
 session_name('restaurantly_session');
 ini_set('session.use_strict_mode', '1');
 ini_set('session.use_only_cookies', '1');
-session_set_cookie_params(auth_cookie_options(0));
+$sessionCookieOptions = auth_cookie_options(0);
+unset($sessionCookieOptions['expires']);
+$sessionCookieOptions['lifetime'] = 0;
+session_set_cookie_params($sessionCookieOptions);
 session_start();
 
 auth_current_user($pdo);

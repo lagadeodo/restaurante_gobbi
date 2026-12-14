@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/idioma.php';
 require_once __DIR__ . '/auth.php';
 $currentUser = auth_current_user($pdo);
 
@@ -18,12 +19,12 @@ $items = $pdo->query("
 ")->fetchAll();
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?= htmlspecialchars($siteLanguage, ENT_QUOTES, 'UTF-8') ?>">
 
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Index - Restaurantly Bootstrap Template</title>
+  <title><?= site_t('Início - Gobbi', 'Home - Gobbi') ?></title>
   <meta name="description" content="">
   <meta name="keywords" content="">
 
@@ -62,14 +63,11 @@ $items = $pdo->query("
     <div class="topbar d-flex align-items-center">
       <div class="container d-flex justify-content-center justify-content-md-between">
         <div class="contact-info d-flex align-items-center">
-          <i class="bi bi-envelope d-flex align-items-center"><a href="mailto:contact@example.com">contact@example.com</a></i>
-          <i class="bi bi-phone d-flex align-items-center ms-4"><span>+1 5589 55488 55</span></i>
+          <i class="bi bi-envelope d-flex align-items-center"><a href="mailto:restaurantgobbi@email.com">restaurantgobbi@email.com</a></i>
+          <i class="bi bi-phone d-flex align-items-center ms-4"><a href="tel:+351974663137">974663137</a></i>
         </div>
-        <div class="languages d-none d-md-flex align-items-center">
-          <ul>
-            <li>En</li>
-            <li><a href="#">De</a></li>
-          </ul>
+        <div class="languages d-flex align-items-center">
+          <?php site_language_switcher(); ?>
         </div>
       </div>
     </div><!-- End Top Bar -->
@@ -80,48 +78,51 @@ $items = $pdo->query("
         <a href="index.php" class="logo d-flex align-items-center me-auto me-xl-0">
           <!-- Uncomment the line below if you also wish to use an image logo -->
           <!-- <img src="assets/img/logo.png" alt=""> -->
-          <h1 class="sitename">Restaurantly</h1>
+          <h1 class="sitename">Gobbi</h1>
         </a>
 
         <nav id="navmenu" class="navmenu">
           <ul>
-            <li><a href="#hero" class="active">Home<br></a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#menu">Menu</a></li>
-            <li><a href="#specials">Specials</a></li>
-            <li><a href="#events">Events</a></li>
-            <li><a href="#chefs">Chefs</a></li>
-            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#hero" class="active"><?= site_t('Início', 'Home') ?><br></a></li>
+            <li><a href="#about"><?= site_t('Sobre', 'About') ?></a></li>
+            <li><a href="#menu"><?= site_t('Ementa', 'Menu') ?></a></li>
+            <li><a href="#specials"><?= site_t('Especialidades', 'Specials') ?></a></li>
+            <li><a href="#events"><?= site_t('Eventos', 'Events') ?></a></li>
+            <li><a href="#chefs"><?= site_t('Equipa', 'Chefs') ?></a></li>
+            <li><a href="#gallery"><?= site_t('Galeria', 'Gallery') ?></a></li>
             <li>
               <a href="conta.php">
                 <?= $currentUser !== null
-                  ? 'Minha conta (' . htmlspecialchars($currentUser['nome'], ENT_QUOTES, 'UTF-8') . ')'
-                  : 'Entrar / criar conta' ?>
+                  ? site_t('Minha conta', 'My account') . ' (' . htmlspecialchars($currentUser['nome'], ENT_QUOTES, 'UTF-8') . ')'
+                  : site_t('Entrar / criar conta', 'Sign in / register') ?>
               </a>
             </li>
             <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
               <ul>
-                <li><a href="#">Dropdown 1</a></li>
-                <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                <li><a href="#"><?= site_t('Opção 1', 'Dropdown 1') ?></a></li>
+                <li class="dropdown"><a href="#"><span><?= site_t('Mais opções', 'More options') ?></span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
                   <ul>
-                    <li><a href="#">Deep Dropdown 1</a></li>
-                    <li><a href="#">Deep Dropdown 2</a></li>
-                    <li><a href="#">Deep Dropdown 3</a></li>
-                    <li><a href="#">Deep Dropdown 4</a></li>
-                    <li><a href="#">Deep Dropdown 5</a></li>
+                    <li><a href="#"><?= site_t('Opção detalhada 1', 'Deep Dropdown 1') ?></a></li>
+                    <li><a href="#"><?= site_t('Opção detalhada 2', 'Deep Dropdown 2') ?></a></li>
+                    <li><a href="#"><?= site_t('Opção detalhada 3', 'Deep Dropdown 3') ?></a></li>
+                    <li><a href="#"><?= site_t('Opção detalhada 4', 'Deep Dropdown 4') ?></a></li>
+                    <li><a href="#"><?= site_t('Opção detalhada 5', 'Deep Dropdown 5') ?></a></li>
                   </ul>
                 </li>
-                <li><a href="#">Dropdown 2</a></li>
-                <li><a href="#">Dropdown 3</a></li>
-                <li><a href="#">Dropdown 4</a></li>
+                <li><a href="#"><?= site_t('Opção 2', 'Dropdown 2') ?></a></li>
+                <li><a href="#"><?= site_t('Opção 3', 'Dropdown 3') ?></a></li>
+                <li><a href="#"><?= site_t('Opção 4', 'Dropdown 4') ?></a></li>
               </ul>
             </li>
-            <li><a href="#contact">Contact</a></li>
+            <?php if ($currentUser !== null && !empty($currentUser['eh_admin'])): ?>
+              <li><a href="admin-reservas.php"><?= site_t('Reservas', 'Bookings') ?></a></li>
+            <?php endif; ?>
+            <li><a href="#contact"><?= site_t('Contacto', 'Contact') ?></a></li>
           </ul>
           <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
         </nav>
 
-        <a class="btn-book-a-table d-none d-xl-block" href="#book-a-table">Book a Table</a>
+        <a class="btn-book-a-table d-none d-xl-block" href="#book-a-table"><?= site_t('Reservar mesa', 'Book a Table') ?></a>
 
       </div>
 
@@ -139,15 +140,15 @@ $items = $pdo->query("
       <div class="container">
         <div class="row">
           <div class="col-lg-8 d-flex flex-column align-items-center align-items-lg-start">
-            <h2 data-aos="fade-up" data-aos-delay="100">Welcome to <span>Restaurantly</span></h2>
-            <p data-aos="fade-up" data-aos-delay="200">Delivering great food for more than 18 years!</p>
+            <h2 data-aos="fade-up" data-aos-delay="100"><?= site_t('Bem-vindo ao', 'Welcome to') ?> <span>Gobbi</span></h2>
+            <p data-aos="fade-up" data-aos-delay="200"><?= site_t('A servir boa comida há mais de 18 anos!', 'Delivering great food for more than 18 years!') ?></p>
             <div class="d-flex mt-4" data-aos="fade-up" data-aos-delay="300">
-              <a href="#menu" class="cta-btn">Our Menu</a>
-              <a href="#book-a-table" class="cta-btn">Book a Table</a>
+              <a href="#menu" class="cta-btn"><?= site_t('Ver ementa', 'Our Menu') ?></a>
+              <a href="#book-a-table" class="cta-btn"><?= site_t('Reservar mesa', 'Book a Table') ?></a>
             </div>
           </div>
           <div class="col-lg-4 d-flex align-items-center justify-content-center mt-5 mt-lg-0">
-            <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="glightbox pulsating-play-btn"></a>
+            <a href="assets/video/gobbi-intro.mp4" class="glightbox pulsating-play-btn" data-type="video" aria-label="<?= site_t('Reproduzir vídeo do restaurante', 'Play restaurant video') ?>"></a>
           </div>
         </div>
       </div>
@@ -164,20 +165,19 @@ $items = $pdo->query("
             <img src="assets/img/about.jpg" class="img-fluid about-img" alt="">
           </div>
           <div class="col-lg-6 order-2 order-lg-1 content">
-            <h3>Voluptatem dignissimos provident</h3>
-            <p class="fst-italic">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
-              magna aliqua.
-            </p>
-            <ul>
-              <li><i class="bi bi-check2-all"></i> <span>Ullamco laboris nisi ut aliquip ex ea commodo consequat.</span></li>
-              <li><i class="bi bi-check2-all"></i> <span>Duis aute irure dolor in reprehenderit in voluptate velit.</span></li>
-              <li><i class="bi bi-check2-all"></i> <span>Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate trideta storacalaperda mastiro dolore eu fugiat nulla pariatur.</span></li>
-            </ul>
-            <p>
-              Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-              velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident
-            </p>
+            <h3><?= site_t('Sobre o Gobbi', 'About Gobbi') ?></h3>
+            <p class="fst-italic"><strong><?= site_t(
+              'Onde a tradição encontra a modernidade, no coração de Aveiro.',
+              'Where tradition meets modernity, in the heart of Aveiro.'
+            ) ?></strong></p>
+            <p><?= site_t(
+              'Bem-vindo ao Gobbi, um espaço pensado para celebrar a boa mesa e o prazer de estar à volta dela. A nossa cozinha respeita as raízes e os sabores autênticos da gastronomia tradicional, reinventando-os com um toque contemporâneo, criativo e atual.',
+              'Welcome to Gobbi, a place designed to celebrate good food and the pleasure of gathering around the table. Our kitchen respects the roots and authentic flavours of traditional cuisine, reimagining them with a contemporary, creative and fresh touch.'
+            ) ?></p>
+            <p><?= site_t(
+              'Num ambiente descontraído, vibrante e social, o Gobbi é o ponto de encontro ideal para partilhar momentos, brindar com amigos ou desfrutar de uma refeição memorável em boa companhia. Sente-se, relaxe e deixe-se surpreender.',
+              'In a relaxed, vibrant and social atmosphere, Gobbi is the perfect place to share moments, raise a glass with friends or enjoy a memorable meal in good company. Sit back, relax and let us surprise you.'
+            ) ?></p>
           </div>
         </div>
 
@@ -190,8 +190,8 @@ $items = $pdo->query("
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>WHY US</h2>
-        <p>Why Choose Our Restaurant</p>
+        <h2><?= site_t('PORQUÊ NÓS', 'WHY US') ?></h2>
+        <p><?= site_t('Porque escolher o nosso restaurante', 'Why Choose Our Restaurant') ?></p>
       </div><!-- End Section Title -->
 
       <div class="container">
@@ -233,8 +233,8 @@ $items = $pdo->query("
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Menu</h2>
-        <p>Consulte a nossa ementa</p>
+        <h2><?= site_t('Ementa', 'Menu') ?></h2>
+        <p><?= site_t('Consulte a nossa ementa', 'Explore our menu') ?></p>
       </div><!-- End Section Title -->
 
       <div class="container isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
@@ -242,10 +242,10 @@ $items = $pdo->query("
         <div class="row" data-aos="fade-up" data-aos-delay="100">
           <div class="col-lg-12 d-flex justify-content-center">
             <ul class="menu-filters isotope-filters">
-              <li data-filter="*" class="filter-active">Todos</li>
+              <li data-filter="*" class="filter-active"><?= site_t('Todos', 'All') ?></li>
               <?php foreach ($categories as $category): ?>
                 <li data-filter=".filter-category-<?= (int) $category['id_categoria'] ?>">
-                  <?= htmlspecialchars($category['nome_categoria'], ENT_QUOTES, 'UTF-8') ?>
+                  <?= htmlspecialchars(site_category_name($category['nome_categoria']), ENT_QUOTES, 'UTF-8') ?>
                 </li>
               <?php endforeach; ?>
             </ul>
@@ -259,17 +259,17 @@ $items = $pdo->query("
               <div class="col-lg-6 menu-item isotope-item filter-category-<?= (int) $item['id_categoria'] ?>">
                 <div class="menu-content">
                   <a href="#">
-                    <?= htmlspecialchars($item['nome_item'], ENT_QUOTES, 'UTF-8') ?>
+                    <?= htmlspecialchars(site_menu_text($item['nome_item']), ENT_QUOTES, 'UTF-8') ?>
                   </a>
                   <span><?= number_format((float) $item['preco_atual'], 2, ',', '.') ?> €</span>
                 </div>
                 <div class="menu-ingredients">
-                  <?= htmlspecialchars($item['descricao'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                  <?= htmlspecialchars(site_menu_text($item['descricao'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                 </div>
               </div>
             <?php endforeach; ?>
           <?php else: ?>
-            <p class="text-center">Não existem itens disponíveis na ementa.</p>
+            <p class="text-center"><?= site_t('Não existem itens disponíveis na ementa.', 'There are no menu items available.') ?></p>
           <?php endif; ?>
 
         </div><!-- Menu Container -->
@@ -283,8 +283,8 @@ $items = $pdo->query("
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Specials</h2>
-        <p>Check Our Specials</p>
+        <h2><?= site_t('Especialidades', 'Specials') ?></h2>
+        <p><?= site_t('Conheça as nossas especialidades', 'Discover our specials') ?></p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -293,19 +293,13 @@ $items = $pdo->query("
           <div class="col-lg-3">
             <ul class="nav nav-tabs flex-column">
               <li class="nav-item">
-                <a class="nav-link active show" data-bs-toggle="tab" href="#specials-tab-1">Modi sit est</a>
+                <a class="nav-link active show" data-bs-toggle="tab" href="#specials-tab-1"><?= site_t('Pataniscas de bacalhau', 'Codfish fritters') ?></a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" data-bs-toggle="tab" href="#specials-tab-2">Unde praesentium sed</a>
+                <a class="nav-link" data-bs-toggle="tab" href="#specials-tab-2"><?= site_t('Sopa da casa', 'House soup') ?></a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" data-bs-toggle="tab" href="#specials-tab-3">Pariatur explicabo vel</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" data-bs-toggle="tab" href="#specials-tab-4">Nostrum qui quasi</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" data-bs-toggle="tab" href="#specials-tab-5">Iusto ut expedita aut</a>
+                <a class="nav-link" data-bs-toggle="tab" href="#specials-tab-3"><?= site_t('Bife à Gobbi', 'Gobbi steak') ?></a>
               </li>
             </ul>
           </div>
@@ -313,61 +307,34 @@ $items = $pdo->query("
             <div class="tab-content">
               <div class="tab-pane active show" id="specials-tab-1">
                 <div class="row">
-                  <div class="col-lg-8 details order-2 order-lg-1">
-                    <h3>Architecto ut aperiam autem id</h3>
-                    <p class="fst-italic">Qui laudantium consequatur laborum sit qui ad sapiente dila parde sonata raqer a videna mareta paulona marka</p>
-                    <p>Et nobis maiores eius. Voluptatibus ut enim blanditiis atque harum sint. Laborum eos ipsum ipsa odit magni. Incidunt hic ut molestiae aut qui. Est repellat minima eveniet eius et quis magni nihil. Consequatur dolorem quaerat quos qui similique accusamus nostrum rem vero</p>
-                  </div>
-                  <div class="col-lg-4 text-center order-1 order-lg-2">
-                    <img src="assets/img/specials-1.png" alt="" class="img-fluid">
+                  <div class="col-lg-12 details">
+                    <h3><?= site_t('Pataniscas de bacalhau', 'Codfish fritters') ?></h3>
+                    <p class="fst-italic"><?= site_t(
+                      'Douradas por fora e macias por dentro, estas pataniscas de bacalhau trazem à mesa um clássico português, cheio de sabor e feito para partilhar.',
+                      'Golden and crisp on the outside, tender on the inside, these cod fritters bring a much-loved Portuguese classic to the table, full of flavour and made for sharing.'
+                    ) ?></p>
                   </div>
                 </div>
               </div>
               <div class="tab-pane" id="specials-tab-2">
                 <div class="row">
-                  <div class="col-lg-8 details order-2 order-lg-1">
-                    <h3>Et blanditiis nemo veritatis excepturi</h3>
-                    <p class="fst-italic">Qui laudantium consequatur laborum sit qui ad sapiente dila parde sonata raqer a videna mareta paulona marka</p>
-                    <p>Ea ipsum voluptatem consequatur quis est. Illum error ullam omnis quia et reiciendis sunt sunt est. Non aliquid repellendus itaque accusamus eius et velit ipsa voluptates. Optio nesciunt eaque beatae accusamus lerode pakto madirna desera vafle de nideran pal</p>
-                  </div>
-                  <div class="col-lg-4 text-center order-1 order-lg-2">
-                    <img src="assets/img/specials-2.png" alt="" class="img-fluid">
+                  <div class="col-lg-12 details">
+                    <h3><?= site_t('Sopa da casa', 'House soup') ?></h3>
+                    <p class="fst-italic"><?= site_t(
+                      'Uma sopa reconfortante, preparada à maneira da casa. Simples, saborosa e perfeita para começar uma refeição com o aconchego da cozinha portuguesa.',
+                      'Comforting house soup, made in our own style. Simple, flavourful and the perfect way to begin a meal with a taste of Portuguese home cooking.'
+                    ) ?></p>
                   </div>
                 </div>
               </div>
               <div class="tab-pane" id="specials-tab-3">
                 <div class="row">
-                  <div class="col-lg-8 details order-2 order-lg-1">
-                    <h3>Impedit facilis occaecati odio neque aperiam sit</h3>
-                    <p class="fst-italic">Eos voluptatibus quo. Odio similique illum id quidem non enim fuga. Qui natus non sunt dicta dolor et. In asperiores velit quaerat perferendis aut</p>
-                    <p>Iure officiis odit rerum. Harum sequi eum illum corrupti culpa veritatis quisquam. Neque necessitatibus illo rerum eum ut. Commodi ipsam minima molestiae sed laboriosam a iste odio. Earum odit nesciunt fugiat sit ullam. Soluta et harum voluptatem optio quae</p>
-                  </div>
-                  <div class="col-lg-4 text-center order-1 order-lg-2">
-                    <img src="assets/img/specials-3.png" alt="" class="img-fluid">
-                  </div>
-                </div>
-              </div>
-              <div class="tab-pane" id="specials-tab-4">
-                <div class="row">
-                  <div class="col-lg-8 details order-2 order-lg-1">
-                    <h3>Fuga dolores inventore laboriosam ut est accusamus laboriosam dolore</h3>
-                    <p class="fst-italic">Totam aperiam accusamus. Repellat consequuntur iure voluptas iure porro quis delectus</p>
-                    <p>Eaque consequuntur consequuntur libero expedita in voluptas. Nostrum ipsam necessitatibus aliquam fugiat debitis quis velit. Eum ex maxime error in consequatur corporis atque. Eligendi asperiores sed qui veritatis aperiam quia a laborum inventore</p>
-                  </div>
-                  <div class="col-lg-4 text-center order-1 order-lg-2">
-                    <img src="assets/img/specials-4.png" alt="" class="img-fluid">
-                  </div>
-                </div>
-              </div>
-              <div class="tab-pane" id="specials-tab-5">
-                <div class="row">
-                  <div class="col-lg-8 details order-2 order-lg-1">
-                    <h3>Est eveniet ipsam sindera pad rone matrelat sando reda</h3>
-                    <p class="fst-italic">Omnis blanditiis saepe eos autem qui sunt debitis porro quia.</p>
-                    <p>Exercitationem nostrum omnis. Ut reiciendis repudiandae minus. Omnis recusandae ut non quam ut quod eius qui. Ipsum quia odit vero atque qui quibusdam amet. Occaecati sed est sint aut vitae molestiae voluptate vel</p>
-                  </div>
-                  <div class="col-lg-4 text-center order-1 order-lg-2">
-                    <img src="assets/img/specials-5.png" alt="" class="img-fluid">
+                  <div class="col-lg-12 details">
+                    <h3><?= site_t('Bife à Gobbi', 'Gobbi steak') ?></h3>
+                    <p class="fst-italic"><?= site_t(
+                      'O nosso bife da casa combina carne suculenta e sabores marcantes, numa especialidade preparada para tornar qualquer refeição num momento especial.',
+                      'Our signature steak pairs tender meat with bold flavours, a house favourite made to turn any meal into a special occasion.'
+                    ) ?></p>
                   </div>
                 </div>
               </div>
@@ -410,7 +377,7 @@ $items = $pdo->query("
                   <img src="assets/img/events-slider/events-slider-1.jpg" class="img-fluid" alt="">
                 </div>
                 <div class="col-lg-6 pt-4 pt-lg-0 content">
-                  <h3>Birthday Parties</h3>
+                  <h3><?= site_t('Festas de aniversário', 'Birthday Parties') ?></h3>
                   <div class="price">
                     <p><span>$189</span></p>
                   </div>
@@ -437,7 +404,7 @@ $items = $pdo->query("
                   <img src="assets/img/events-slider/events-slider-2.jpg" class="img-fluid" alt="">
                 </div>
                 <div class="col-lg-6 pt-4 pt-lg-0 content">
-                  <h3>Private Parties</h3>
+                  <h3><?= site_t('Festas privadas', 'Private Parties') ?></h3>
                   <div class="price">
                     <p><span>$290</span></p>
                   </div>
@@ -464,7 +431,7 @@ $items = $pdo->query("
                   <img src="assets/img/events-slider/events-slider-3.jpg" class="img-fluid" alt="">
                 </div>
                 <div class="col-lg-6 pt-4 pt-lg-0 content">
-                  <h3>Custom Parties</h3>
+                  <h3><?= site_t('Festas personalizadas', 'Custom Parties') ?></h3>
                   <div class="price">
                     <p><span>$99</span></p>
                   </div>
@@ -498,43 +465,44 @@ $items = $pdo->query("
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>RESERVATION</h2>
-        <p>Book a Table</p>
+        <h2><?= site_t('RESERVAS', 'RESERVATION') ?></h2>
+        <p><?= site_t('Reservar mesa', 'Book a Table') ?></p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <form action="forms/book-a-table.php" method="post" role="form" class="php-email-form">
+          <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(auth_csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
           <div class="row gy-4">
             <div class="col-lg-4 col-md-6">
-              <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required="">
+              <input type="text" name="name" class="form-control" id="name" placeholder="<?= site_t('O seu nome', 'Your Name') ?>" required="">
             </div>
             <div class="col-lg-4 col-md-6">
-              <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required="">
+              <input type="email" class="form-control" name="email" id="email" placeholder="<?= site_t('O seu e-mail', 'Your Email') ?>" required="">
             </div>
             <div class="col-lg-4 col-md-6">
-              <input type="text" class="form-control" name="phone" id="phone" placeholder="Your Phone" required="">
+              <input type="text" class="form-control" name="phone" id="phone" placeholder="<?= site_t('O seu telefone', 'Your Phone') ?>" required="">
             </div>
             <div class="col-lg-4 col-md-6">
-              <input type="date" name="date" class="form-control" id="date" placeholder="Date" required="">
+              <input type="date" name="date" class="form-control" id="date" required="">
             </div>
             <div class="col-lg-4 col-md-6">
-              <input type="time" class="form-control" name="time" id="time" placeholder="Time" required="">
+              <input type="time" class="form-control" name="time" id="time" required="">
             </div>
             <div class="col-lg-4 col-md-6">
-              <input type="number" class="form-control" name="people" id="people" placeholder="# of people" required="">
+              <input type="number" class="form-control" name="people" id="people" placeholder="<?= site_t('Número de pessoas', 'Number of people') ?>" min="1" max="100" required="">
             </div>
           </div>
 
           <div class="form-group mt-3">
-            <textarea class="form-control" name="message" rows="5" placeholder="Message"></textarea>
+            <textarea class="form-control" name="message" rows="5" placeholder="<?= site_t('Mensagem (opcional)', 'Message (optional)') ?>"></textarea>
           </div>
 
           <div class="text-center mt-3">
-            <div class="loading">Loading</div>
+            <div class="loading"><?= site_t('A enviar...', 'Loading') ?></div>
             <div class="error-message"></div>
-            <div class="sent-message">Your booking request was sent. We will call back or send an Email to confirm your reservation. Thank you!</div>
-            <button type="submit">Book a Table</button>
+            <div class="sent-message"><?= site_t('Pedido de reserva enviado. Entraremos em contacto para confirmar. Obrigado!', 'Your booking request was sent. We will contact you to confirm. Thank you!') ?></div>
+            <button type="submit"><?= site_t('Reservar mesa', 'Book a Table') ?></button>
           </div>
         </form><!-- End Reservation Form -->
 
@@ -547,8 +515,8 @@ $items = $pdo->query("
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Testimonials</h2>
-        <p>What they're saying about us</p>
+        <h2><?= site_t('Testemunhos', 'Testimonials') ?></h2>
+        <p><?= site_t('O que dizem sobre nós', "What they're saying about us") ?></p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -582,15 +550,16 @@ $items = $pdo->query("
           <div class="swiper-wrapper">
 
             <div class="swiper-slide">
-              <div class="testimonial-item" "="">
-            <p>
-              <i class=" bi bi-quote quote-icon-left"></i>
-                <span>Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.</span>
-                <i class="bi bi-quote quote-icon-right"></i>
+              <div class="testimonial-item">
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span><?= site_t(
+                    'O equilíbrio perfeito entre comida tradicional com sabor caseiro e um espaço super moderno e acolhedor. Fomos jantar com um grupo de amigos e o ambiente é fantástico para conviver sem pressas. Vamos voltar de certeza!',
+                    'The perfect balance between traditional, home-style food and a wonderfully modern, welcoming space. We went for dinner with a group of friends and the atmosphere is fantastic for enjoying time together without rushing. We will definitely be back!'
+                  ) ?></span>
+                  <i class="bi bi-quote quote-icon-right"></i>
                 </p>
-                <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                <h3>Saul Goodman</h3>
-                <h4>Ceo &amp; Founder</h4>
+                <h3>— Mariana S.</h3>
               </div>
             </div><!-- End testimonial item -->
 
@@ -598,12 +567,13 @@ $items = $pdo->query("
               <div class="testimonial-item">
                 <p>
                   <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid malis quorum velit fore eram velit sunt aliqua noster fugiat irure amet legam anim culpa.</span>
+                  <span><?= site_t(
+                    'Uma excelente surpresa em Aveiro. Os pratos têm aquele conforto da cozinha tradicional, mas com uma apresentação e um toque contemporâneo que fazem toda a diferença. Atendimento impecável e muito simpático.',
+                    'A wonderful surprise in Aveiro. The dishes have the comforting feel of traditional cooking, with a presentation and contemporary touch that make all the difference. Impeccable and very friendly service.'
+                  ) ?></span>
                   <i class="bi bi-quote quote-icon-right"></i>
                 </p>
-                <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="">
-                <h3>Sara Wilsson</h3>
-                <h4>Designer</h4>
+                <h3>— Tiago M.</h3>
               </div>
             </div><!-- End testimonial item -->
 
@@ -611,12 +581,13 @@ $items = $pdo->query("
               <div class="testimonial-item">
                 <p>
                   <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam duis minim tempor labore quem eram duis noster aute amet eram fore quis sint minim.</span>
+                  <span><?= site_t(
+                    'O Gobbi tornou-se o nosso ponto de encontro favorito. Ótima comida, ambiente vibrante mas super confortável, e uma seleção de vinhos que acompanha tudo na perfeição. Recomendo vivamente para quem quer comer bem e passar um bom bocado.',
+                    'Gobbi has become our favourite meeting place. Great food, a vibrant yet very comfortable atmosphere, and a wine selection that pairs perfectly with everything. I highly recommend it to anyone who wants to eat well and have a great time.'
+                  ) ?></span>
                   <i class="bi bi-quote quote-icon-right"></i>
                 </p>
-                <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="">
-                <h3>Jena Karlis</h3>
-                <h4>Store Owner</h4>
+                <h3>— Catarina R.</h3>
               </div>
             </div><!-- End testimonial item -->
 
@@ -624,12 +595,13 @@ $items = $pdo->query("
               <div class="testimonial-item">
                 <p>
                   <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore labore illum veniam.</span>
+                  <span><?= site_t(
+                    'Comida deliciosa, doses generosas e um espaço com uma energia muito boa. Nota-se o cuidado nos ingredientes e no serviço. Sem dúvida um dos melhores sítios para jantar em Aveiro neste momento.',
+                    'Delicious food, generous portions, and a place with great energy. You can tell there is care in the ingredients and service. Without a doubt, one of the best places for dinner in Aveiro right now.'
+                  ) ?></span>
                   <i class="bi bi-quote quote-icon-right"></i>
                 </p>
-                <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt="">
-                <h3>Matt Brandon</h3>
-                <h4>Freelancer</h4>
+                <h3>— João P.</h3>
               </div>
             </div><!-- End testimonial item -->
 
@@ -637,12 +609,13 @@ $items = $pdo->query("
               <div class="testimonial-item">
                 <p>
                   <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Quis quorum aliqua sint quem legam fore sunt eram irure aliqua veniam tempor noster veniam sunt culpa nulla illum cillum fugiat legam esse veniam culpa fore nisi cillum quid.</span>
+                  <span><?= site_t(
+                    'Ambiente descontraído, moderno e com ótimo atendimento. Pedimos vários pratos para partilhar e estava tudo divinal — sabores autênticos com um toque diferente. Perfeito tanto para um jantar a dois como para ir com amigos.',
+                    'A relaxed, modern atmosphere and excellent service. We ordered several dishes to share and everything was divine — authentic flavours with a different touch. Perfect for a date or a meal with friends.'
+                  ) ?></span>
                   <i class="bi bi-quote quote-icon-right"></i>
                 </p>
-                <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img" alt="">
-                <h3>John Larson</h3>
-                <h4>Entrepreneur</h4>
+                <h3>— Sofia L.</h3>
               </div>
             </div><!-- End testimonial item -->
 
@@ -659,8 +632,8 @@ $items = $pdo->query("
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Gallery</h2>
-        <p>Some photos from Our Restaurant</p>
+        <h2><?= site_t('Galeria', 'Gallery') ?></h2>
+        <p><?= site_t('Algumas fotografias do nosso restaurante', 'Some photos from our restaurant') ?></p>
       </div><!-- End Section Title -->
 
       <div class="container-fluid" data-aos="fade-up" data-aos-delay="100">
@@ -742,8 +715,8 @@ $items = $pdo->query("
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Team</h2>
-        <p>Necessitatibus eius consequatur</p>
+        <h2><?= site_t('Equipa', 'Our Team') ?></h2>
+        <p><?= site_t('Conheça a nossa equipa', 'Meet our team') ?></p>
       </div><!-- End Section Title -->
 
       <div class="container">
@@ -756,7 +729,7 @@ $items = $pdo->query("
               <div class="member-info">
                 <div class="member-info-content">
                   <h4>Walter White</h4>
-                  <span>Master Chef</span>
+                  <span><?= site_t('Chefe de cozinha', 'Head Chef') ?></span>
                 </div>
                 <div class="social">
                   <a href=""><i class="bi bi-twitter-x"></i></a>
@@ -774,7 +747,7 @@ $items = $pdo->query("
               <div class="member-info">
                 <div class="member-info-content">
                   <h4>Sarah Jhonson</h4>
-                  <span>Patissier</span>
+                  <span><?= site_t('Pasteleira', 'Pastry Chef') ?></span>
                 </div>
                 <div class="social">
                   <a href=""><i class="bi bi-twitter-x"></i></a>
@@ -792,7 +765,7 @@ $items = $pdo->query("
               <div class="member-info">
                 <div class="member-info-content">
                   <h4>William Anderson</h4>
-                  <span>Cook</span>
+                  <span><?= site_t('Cozinheiro', 'Cook') ?></span>
                 </div>
                 <div class="social">
                   <a href=""><i class="bi bi-twitter-x"></i></a>
@@ -815,12 +788,12 @@ $items = $pdo->query("
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Contact</h2>
-        <p>Contact Us</p>
+        <h2><?= site_t('Contacto', 'Contact') ?></h2>
+        <p><?= site_t('Fale connosco', 'Contact Us') ?></p>
       </div><!-- End Section Title -->
 
       <div class="mb-5" data-aos="fade-up" data-aos-delay="200">
-        <iframe style="border:0; width: 100%; height: 400px;" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d48389.78314118045!2d-74.006138!3d40.710059!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a22a3bda30d%3A0xb89d1fe6bc499443!2sDowntown%20Conference%20Center!5e0!3m2!1sen!2sus!4v1676961268712!5m2!1sen!2sus" frameborder="0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe style="border:0; width: 100%; height: 400px;" src="https://www.google.com/maps?q=Glic%C3%ADnias%20Plaza%2C%20Aveiro%2C%20Portugal&amp;output=embed" frameborder="0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div><!-- End Google Maps -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -831,32 +804,32 @@ $items = $pdo->query("
             <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
               <i class="bi bi-geo-alt flex-shrink-0"></i>
               <div>
-                <h3>Location</h3>
-                <p>A108 Adam Street, New York, NY 535022</p>
+                <h3><?= site_t('Localização', 'Location') ?></h3>
+                <p>Glicínias Plaza, Aveiro, Portugal</p>
               </div>
             </div><!-- End Info Item -->
 
             <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
               <i class="bi bi-telephone flex-shrink-0"></i>
               <div>
-                <h3>Open Hours</h3>
-                <p>Monday-Saturday:<br>11:00 AM - 2300 PM</p>
+                <h3><?= site_t('Horário', 'Opening Hours') ?></h3>
+                <p><?= site_t('Segunda-feira a sábado', 'Monday-Saturday') ?>:<br>11:00 - 23:00</p>
               </div>
             </div><!-- End Info Item -->
 
             <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
               <i class="bi bi-telephone flex-shrink-0"></i>
               <div>
-                <h3>Call Us</h3>
-                <p>+1 5589 55488 55</p>
+                <h3><?= site_t('Telefone', 'Call Us') ?></h3>
+                <p><a href="tel:+351974663137">974663137</a></p>
               </div>
             </div><!-- End Info Item -->
 
             <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="500">
               <i class="bi bi-envelope flex-shrink-0"></i>
               <div>
-                <h3>Email Us</h3>
-                <p>info@example.com</p>
+                <h3><?= site_t('E-mail', 'Email Us') ?></h3>
+                <p><a href="mailto:restaurantgobbi@email.com">restaurantgobbi@email.com</a></p>
               </div>
             </div><!-- End Info Item -->
 
@@ -867,27 +840,27 @@ $items = $pdo->query("
               <div class="row gy-4">
 
                 <div class="col-md-6">
-                  <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+                  <input type="text" name="name" class="form-control" placeholder="<?= site_t('O seu nome', 'Your Name') ?>" required="">
                 </div>
 
                 <div class="col-md-6 ">
-                  <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                  <input type="email" class="form-control" name="email" placeholder="<?= site_t('O seu e-mail', 'Your Email') ?>" required="">
                 </div>
 
                 <div class="col-md-12">
-                  <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+                  <input type="text" class="form-control" name="subject" placeholder="<?= site_t('Assunto', 'Subject') ?>" required="">
                 </div>
 
                 <div class="col-md-12">
-                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                  <textarea class="form-control" name="message" rows="6" placeholder="<?= site_t('Mensagem', 'Message') ?>" required=""></textarea>
                 </div>
 
                 <div class="col-md-12 text-center">
-                  <div class="loading">Loading</div>
+                  <div class="loading"><?= site_t('A enviar...', 'Loading') ?></div>
                   <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
+                  <div class="sent-message"><?= site_t('A sua mensagem foi enviada. Obrigado!', 'Your message has been sent. Thank you!') ?></div>
 
-                  <button type="submit">Send Message</button>
+                  <button type="submit"><?= site_t('Enviar mensagem', 'Send Message') ?></button>
                 </div>
 
               </div>
@@ -908,13 +881,13 @@ $items = $pdo->query("
       <div class="row gy-4">
         <div class="col-lg-4 col-md-6 footer-about">
           <a href="index.php" class="logo d-flex align-items-center">
-            <span class="sitename">Restaurantly</span>
+            <span class="sitename">Gobbi</span>
           </a>
           <div class="footer-contact pt-3">
-            <p>A108 Adam Street</p>
-            <p>New York, NY 535022</p>
-            <p class="mt-3"><strong>Phone:</strong> <span>+1 5589 55488 55</span></p>
-            <p><strong>Email:</strong> <span>info@example.com</span></p>
+            <p>Glicínias Plaza</p>
+            <p>Aveiro, Portugal</p>
+            <p class="mt-3"><strong><?= site_t('Telefone:', 'Phone:') ?></strong> <a href="tel:+351974663137">974663137</a></p>
+            <p><strong><?= site_t('E-mail:', 'Email:') ?></strong> <a href="mailto:restaurantgobbi@email.com">restaurantgobbi@email.com</a></p>
           </div>
           <div class="social-links d-flex mt-4">
             <a href=""><i class="bi bi-twitter-x"></i></a>
@@ -925,35 +898,35 @@ $items = $pdo->query("
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Useful Links</h4>
+          <h4><?= site_t('Ligações úteis', 'Useful Links') ?></h4>
           <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About us</a></li>
-            <li><a href="#">Services</a></li>
-            <li><a href="#">Terms of service</a></li>
-            <li><a href="#">Privacy policy</a></li>
+            <li><a href="#hero"><?= site_t('Início', 'Home') ?></a></li>
+            <li><a href="#about"><?= site_t('Sobre nós', 'About us') ?></a></li>
+            <li><a href="#menu"><?= site_t('Ementa', 'Menu') ?></a></li>
+            <li><a href="#book-a-table"><?= site_t('Reservas', 'Bookings') ?></a></li>
+            <li><a href="#contact"><?= site_t('Contacto', 'Contact') ?></a></li>
           </ul>
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Our Services</h4>
+          <h4><?= site_t('Serviços', 'Our Services') ?></h4>
           <ul>
-            <li><a href="#">Web Design</a></li>
-            <li><a href="#">Web Development</a></li>
-            <li><a href="#">Product Management</a></li>
-            <li><a href="#">Marketing</a></li>
-            <li><a href="#">Graphic Design</a></li>
+            <li><a href="#book-a-table"><?= site_t('Reservas de mesa', 'Table bookings') ?></a></li>
+            <li><a href="#menu"><?= site_t('Ementa', 'Menu') ?></a></li>
+            <li><a href="#events"><?= site_t('Eventos privados', 'Private events') ?></a></li>
+            <li><a href="#contact"><?= site_t('Contacte-nos', 'Contact us') ?></a></li>
+            <li><a href="#gallery"><?= site_t('Galeria', 'Gallery') ?></a></li>
           </ul>
         </div>
 
         <div class="col-lg-4 col-md-12 footer-newsletter">
-          <h4>Our Newsletter</h4>
-          <p>Subscribe to our newsletter and receive the latest news about our products and services!</p>
+          <h4><?= site_t('Newsletter', 'Our Newsletter') ?></h4>
+          <p><?= site_t('Subscreva a newsletter para receber novidades sobre os nossos produtos e serviços!', 'Subscribe to our newsletter for the latest news about our products and services!') ?></p>
           <form action="forms/newsletter.php" method="post" class="php-email-form">
-            <div class="newsletter-form"><input type="email" name="email"><input type="submit" value="Subscribe"></div>
-            <div class="loading">Loading</div>
+            <div class="newsletter-form"><input type="email" name="email" placeholder="<?= site_t('O seu e-mail', 'Your email') ?>"><input type="submit" value="<?= site_t('Subscrever', 'Subscribe') ?>"></div>
+            <div class="loading"><?= site_t('A enviar...', 'Loading') ?></div>
             <div class="error-message"></div>
-            <div class="sent-message">Your subscription request has been sent. Thank you!</div>
+            <div class="sent-message"><?= site_t('A sua subscrição foi enviada. Obrigado!', 'Your subscription request has been sent. Thank you!') ?></div>
           </form>
         </div>
 
@@ -961,13 +934,13 @@ $items = $pdo->query("
     </div>
 
     <div class="container copyright text-center mt-4">
-      <p>© <span>Copyright</span> <strong class="px-1 sitename">Restaurantly</strong> <span>All Rights Reserved</span></p>
+      <p>© <span><?= site_t('Direitos de autor', 'Copyright') ?></span> <strong class="px-1 sitename">Gobbi</strong> <span><?= site_t('Todos os direitos reservados', 'All Rights Reserved') ?></span></p>
       <div class="credits">
         <!-- All the links in the footer should remain intact. -->
         <!-- You can delete the links only if you've purchased the pro version. -->
         <!-- Licensing information: https://bootstrapmade.com/license/ -->
         <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> Distributed by <a href="https://themewagon.com" target="_blank">ThemeWagon</a>
+        <?= site_t('Criado por', 'Designed by') ?> <a href="https://bootstrapmade.com/">BootstrapMade</a> <?= site_t('Distribuído por', 'Distributed by') ?> <a href="https://themewagon.com" target="_blank">ThemeWagon</a>
       </div>
     </div>
 

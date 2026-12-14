@@ -137,7 +137,8 @@ CREATE TABLE UTILIZADOR (
   nome VARCHAR(100) NOT NULL,
   email VARCHAR(254) NOT NULL COLLATE NOCASE UNIQUE,
   password_hash TEXT NOT NULL,
-  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  eh_admin INTEGER NOT NULL DEFAULT 0 CHECK (eh_admin IN (0, 1))
 )
 SQL,
     <<<'SQL'
@@ -148,6 +149,24 @@ CREATE TABLE TOKEN_SESSAO (
   expira_em DATETIME NOT NULL,
   FOREIGN KEY (id_utilizador) REFERENCES UTILIZADOR (id_utilizador) ON DELETE CASCADE
 )
+SQL,
+    <<<'SQL'
+CREATE TABLE RESERVA (
+  id_reserva INTEGER PRIMARY KEY AUTOINCREMENT,
+  nome_cliente VARCHAR(120) NOT NULL,
+  email_cliente VARCHAR(254) NOT NULL,
+  telefone_cliente VARCHAR(30) NOT NULL,
+  data_reserva DATE NOT NULL,
+  hora_reserva TIME NOT NULL,
+  numero_pessoas INTEGER NOT NULL CHECK (numero_pessoas > 0),
+  mensagem TEXT NULL,
+  estado_reserva VARCHAR(20) NOT NULL DEFAULT 'PENDENTE'
+    CHECK (estado_reserva IN ('PENDENTE', 'CONFIRMADA', 'CANCELADA')),
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+)
+SQL,
+    <<<'SQL'
+CREATE INDEX idx_reserva_data_hora ON RESERVA (data_reserva, hora_reserva)
 SQL,
   ];
 
@@ -219,9 +238,35 @@ function database_connection(): PDO
       nome VARCHAR(100) NOT NULL,
       email VARCHAR(254) NOT NULL COLLATE NOCASE UNIQUE,
       password_hash TEXT NOT NULL,
-      criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+      criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      eh_admin INTEGER NOT NULL DEFAULT 0 CHECK (eh_admin IN (0, 1))
     )
   ");
+  $accountColumns = $pdo->query('PRAGMA table_info(UTILIZADOR)')->fetchAll();
+  $hasAdminColumn = false;
+  foreach ($accountColumns as $column) {
+    if ($column['name'] === 'eh_admin') {
+      $hasAdminColumn = true;
+      break;
+    }
+  }
+  if (!$hasAdminColumn) {
+    try {
+      $pdo->exec('ALTER TABLE UTILIZADOR ADD COLUMN eh_admin INTEGER NOT NULL DEFAULT 0 CHECK (eh_admin IN (0, 1))');
+    } catch (PDOException $exception) {
+      $accountColumns = $pdo->query('PRAGMA table_info(UTILIZADOR)')->fetchAll();
+      $hasAdminColumn = false;
+      foreach ($accountColumns as $column) {
+        if ($column['name'] === 'eh_admin') {
+          $hasAdminColumn = true;
+          break;
+        }
+      }
+      if (!$hasAdminColumn) {
+        throw $exception;
+      }
+    }
+  }
   $pdo->exec("
     CREATE TABLE IF NOT EXISTS TOKEN_SESSAO (
       selector CHAR(32) PRIMARY KEY,
@@ -231,6 +276,22 @@ function database_connection(): PDO
       FOREIGN KEY (id_utilizador) REFERENCES UTILIZADOR (id_utilizador) ON DELETE CASCADE
     )
   ");
+  $pdo->exec("
+    CREATE TABLE IF NOT EXISTS RESERVA (
+      id_reserva INTEGER PRIMARY KEY AUTOINCREMENT,
+      nome_cliente VARCHAR(120) NOT NULL,
+      email_cliente VARCHAR(254) NOT NULL,
+      telefone_cliente VARCHAR(30) NOT NULL,
+      data_reserva DATE NOT NULL,
+      hora_reserva TIME NOT NULL,
+      numero_pessoas INTEGER NOT NULL CHECK (numero_pessoas > 0),
+      mensagem TEXT NULL,
+      estado_reserva VARCHAR(20) NOT NULL DEFAULT 'PENDENTE'
+        CHECK (estado_reserva IN ('PENDENTE', 'CONFIRMADA', 'CANCELADA')),
+      criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )
+  ");
+  $pdo->exec('CREATE INDEX IF NOT EXISTS idx_reserva_data_hora ON RESERVA (data_reserva, hora_reserva)');
 
   return $pdo;
 }
