@@ -1,4 +1,3 @@
-//comentario
 <?php
 require_once __DIR__ . '/idioma.php';
 require_once __DIR__ . '/auth.php';

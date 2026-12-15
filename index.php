@@ -97,23 +97,6 @@ $items = $pdo->query("
                   : site_t('Entrar / criar conta', 'Sign in / register') ?>
               </a>
             </li>
-            <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-              <ul>
-                <li><a href="#"><?= site_t('Opção 1', 'Dropdown 1') ?></a></li>
-                <li class="dropdown"><a href="#"><span><?= site_t('Mais opções', 'More options') ?></span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                  <ul>
-                    <li><a href="#"><?= site_t('Opção detalhada 1', 'Deep Dropdown 1') ?></a></li>
-                    <li><a href="#"><?= site_t('Opção detalhada 2', 'Deep Dropdown 2') ?></a></li>
-                    <li><a href="#"><?= site_t('Opção detalhada 3', 'Deep Dropdown 3') ?></a></li>
-                    <li><a href="#"><?= site_t('Opção detalhada 4', 'Deep Dropdown 4') ?></a></li>
-                    <li><a href="#"><?= site_t('Opção detalhada 5', 'Deep Dropdown 5') ?></a></li>
-                  </ul>
-                </li>
-                <li><a href="#"><?= site_t('Opção 2', 'Dropdown 2') ?></a></li>
-                <li><a href="#"><?= site_t('Opção 3', 'Dropdown 3') ?></a></li>
-                <li><a href="#"><?= site_t('Opção 4', 'Dropdown 4') ?></a></li>
-              </ul>
-            </li>
             <?php if ($currentUser !== null && !empty($currentUser['eh_admin'])): ?>
               <li><a href="admin-reservas.php"><?= site_t('Reservas', 'Bookings') ?></a></li>
             <?php endif; ?>
@@ -191,40 +174,11 @@ $items = $pdo->query("
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2><?= site_t('PORQUÊ NÓS', 'WHY US') ?></h2>
-        <p><?= site_t('Porque escolher o nosso restaurante', 'Why Choose Our Restaurant') ?></p>
+        <p><?= site_t(
+          'No <strong>Gobbi</strong>, em Aveiro, acreditamos que a verdadeira gastronomia nasce do encontro entre a memória e a inovação. Trazemos para a mesa os sabores autênticos da cozinha tradicional, reinventados com a leveza, a estética e a criatividade dos tempos modernos.<br><br>Com uma atmosfera descontraída, acolhedora e cheia de vida, este é o espaço ideal para abrandar o ritmo, juntar quem mais gosta e brindar ao prazer de comer bem. Entre, sinta-se em casa e descubra o novo ponto de encontro da cidade.',
+          'At <strong>Gobbi</strong> in Aveiro, we believe true gastronomy is born where memory meets innovation. We bring authentic traditional flavors to the table, reimagined with the lightness, style and creativity of modern times.<br><br>With a relaxed, welcoming and vibrant atmosphere, this is the ideal place to slow down, gather with those you love and celebrate the pleasure of eating well. Come in, feel at home and discover the city’s new meeting place.'
+        ) ?></p>
       </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
-            <div class="card-item">
-              <span>01</span>
-              <h4><a href="" class="stretched-link">Lorem Ipsum</a></h4>
-              <p>Ulamco laboris nisi ut aliquip ex ea commodo consequat. Et consectetur ducimus vero placeat</p>
-            </div>
-          </div><!-- Card Item -->
-
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
-            <div class="card-item">
-              <span>02</span>
-              <h4><a href="" class="stretched-link">Repellat Nihil</a></h4>
-              <p>Dolorem est fugiat occaecati voluptate velit esse. Dicta veritatis dolor quod et vel dire leno para dest</p>
-            </div>
-          </div><!-- Card Item -->
-
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
-            <div class="card-item">
-              <span>03</span>
-              <h4><a href="" class="stretched-link">Ad ad velit qui</a></h4>
-              <p>Molestiae officiis omnis illo asperiores. Aut doloribus vitae sunt debitis quo vel nam quis</p>
-            </div>
-          </div><!-- Card Item -->
-
-        </div>
-
-      </div>
 
     </section><!-- /Why Us Section -->
 
@@ -307,7 +261,10 @@ $items = $pdo->query("
             <div class="tab-content">
               <div class="tab-pane active show" id="specials-tab-1">
                 <div class="row">
-                  <div class="col-lg-12 details">
+                  <div class="col-lg-4 text-center align-self-center">
+                    <img src="assets/img/bacalhau.jpg" class="img-fluid" alt="<?= site_t('Pataniscas de bacalhau', 'Codfish fritters') ?>">
+                  </div>
+                  <div class="col-lg-8 details">
                     <h3><?= site_t('Pataniscas de bacalhau', 'Codfish fritters') ?></h3>
                     <p class="fst-italic"><?= site_t(
                       'Douradas por fora e macias por dentro, estas pataniscas de bacalhau trazem à mesa um clássico português, cheio de sabor e feito para partilhar.',
@@ -318,7 +275,10 @@ $items = $pdo->query("
               </div>
               <div class="tab-pane" id="specials-tab-2">
                 <div class="row">
-                  <div class="col-lg-12 details">
+                  <div class="col-lg-4 text-center align-self-center">
+                    <img src="assets/img/sopa.jpg" class="img-fluid" alt="<?= site_t('Sopa da casa', 'House soup') ?>">
+                  </div>
+                  <div class="col-lg-8 details">
                     <h3><?= site_t('Sopa da casa', 'House soup') ?></h3>
                     <p class="fst-italic"><?= site_t(
                       'Uma sopa reconfortante, preparada à maneira da casa. Simples, saborosa e perfeita para começar uma refeição com o aconchego da cozinha portuguesa.',
@@ -329,7 +289,10 @@ $items = $pdo->query("
               </div>
               <div class="tab-pane" id="specials-tab-3">
                 <div class="row">
-                  <div class="col-lg-12 details">
+                  <div class="col-lg-4 text-center align-self-center">
+                    <img src="assets/img/bife.jpg" class="img-fluid" alt="<?= site_t('Bife à Gobbi', 'Gobbi steak') ?>">
+                  </div>
+                  <div class="col-lg-8 details">
                     <h3><?= site_t('Bife à Gobbi', 'Gobbi steak') ?></h3>
                     <p class="fst-italic"><?= site_t(
                       'O nosso bife da casa combina carne suculenta e sabores marcantes, numa especialidade preparada para tornar qualquer refeição num momento especial.',
@@ -356,17 +319,13 @@ $items = $pdo->query("
         <div class="swiper init-swiper" data-aos="fade-up" data-aos-delay="100">
           <script type="application/json" class="swiper-config">
             {
-              "loop": true,
+              "loop": false,
               "speed": 600,
               "autoplay": {
                 "delay": 5000
               },
               "slidesPerView": "auto",
-              "pagination": {
-                "el": ".swiper-pagination",
-                "type": "bullets",
-                "clickable": true
-              }
+              "allowTouchMove": false
             }
           </script>
           <div class="swiper-wrapper">
@@ -378,82 +337,27 @@ $items = $pdo->query("
                 </div>
                 <div class="col-lg-6 pt-4 pt-lg-0 content">
                   <h3><?= site_t('Festas de aniversário', 'Birthday Parties') ?></h3>
-                  <div class="price">
-                    <p><span>$189</span></p>
-                  </div>
                   <p class="fst-italic">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
-                    magna aliqua.
+                    <?= site_t(
+                      'Celebre mais um ano de histórias à mesa do Gobbi.',
+                      'Celebrate another year of memories around the table at Gobbi.'
+                    ) ?>
                   </p>
                   <ul>
-                    <li><i class="bi bi-check2-circle"></i> <span>Ullamco laboris nisi ut aliquip ex ea commodo consequat.</span></li>
-                    <li><i class="bi bi-check2-circle"></i> <span>Duis aute irure dolor in reprehenderit in voluptate velit.</span></li>
-                    <li><i class="bi bi-check2-circle"></i> <span>Ullamco laboris nisi ut aliquip ex ea commodo consequat.</span></li>
+                    <li><i class="bi bi-check2-circle"></i> <span><?= site_t('Decoração personalizada para tornar o momento único.', 'Personalized decoration to make the moment unique.') ?></span></li>
+                    <li><i class="bi bi-check2-circle"></i> <span><?= site_t('Menu preparado com sabores especiais para a sua celebração.', 'A menu prepared with special flavors for your celebration.') ?></span></li>
+                    <li><i class="bi bi-check2-circle"></i> <span><?= site_t('Ambiente acolhedor para família e amigos.', 'A welcoming atmosphere for family and friends.') ?></span></li>
                   </ul>
                   <p>
-                    Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                    velit esse cillum dolore eu fugiat nulla pariatur
+                    <?= site_t(
+                      'Transformamos o seu aniversário numa experiência inesquecível, com boa comida, atenção aos detalhes e um ambiente feito para brindar à vida.',
+                      'We turn your birthday into an unforgettable experience, with great food, attention to detail and an atmosphere made for raising a toast to life.'
+                    ) ?>
                   </p>
                 </div>
               </div>
             </div><!-- End Slider item -->
-
-            <div class="swiper-slide">
-              <div class="row gy-4 event-item">
-                <div class="col-lg-6">
-                  <img src="assets/img/events-slider/events-slider-2.jpg" class="img-fluid" alt="">
-                </div>
-                <div class="col-lg-6 pt-4 pt-lg-0 content">
-                  <h3><?= site_t('Festas privadas', 'Private Parties') ?></h3>
-                  <div class="price">
-                    <p><span>$290</span></p>
-                  </div>
-                  <p class="fst-italic">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
-                    magna aliqua.
-                  </p>
-                  <ul>
-                    <li><i class="bi bi-check2-circle"></i> <span>Ullamco laboris nisi ut aliquip ex ea commodo consequat.</span></li>
-                    <li><i class="bi bi-check2-circle"></i> <span>Duis aute irure dolor in reprehenderit in voluptate velit.</span></li>
-                    <li><i class="bi bi-check2-circle"></i> <span>Ullamco laboris nisi ut aliquip ex ea commodo consequat.</span></li>
-                  </ul>
-                  <p>
-                    Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                    velit esse cillum dolore eu fugiat nulla pariatur
-                  </p>
-                </div>
-              </div>
-            </div><!-- End Slider item -->
-
-            <div class="swiper-slide">
-              <div class="row gy-4 event-item">
-                <div class="col-lg-6">
-                  <img src="assets/img/events-slider/events-slider-3.jpg" class="img-fluid" alt="">
-                </div>
-                <div class="col-lg-6 pt-4 pt-lg-0 content">
-                  <h3><?= site_t('Festas personalizadas', 'Custom Parties') ?></h3>
-                  <div class="price">
-                    <p><span>$99</span></p>
-                  </div>
-                  <p class="fst-italic">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
-                    magna aliqua.
-                  </p>
-                  <ul>
-                    <li><i class="bi bi-check2-circle"></i> <span>Ullamco laboris nisi ut aliquip ex ea commodo consequat.</span></li>
-                    <li><i class="bi bi-check2-circle"></i> <span>Duis aute irure dolor in reprehenderit in voluptate velit.</span></li>
-                    <li><i class="bi bi-check2-circle"></i> <span>Ullamco laboris nisi ut aliquip ex ea commodo consequat.</span></li>
-                  </ul>
-                  <p>
-                    Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                    velit esse cillum dolore eu fugiat nulla pariatur
-                  </p>
-                </div>
-              </div>
-            </div><!-- End Slider item -->
-
           </div>
-          <div class="swiper-pagination"></div>
         </div>
 
       </div>
