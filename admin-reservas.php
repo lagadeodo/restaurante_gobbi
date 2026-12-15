@@ -22,6 +22,48 @@ $reservas = $pdo->query("
   FROM RESERVA
   ORDER BY data_reserva DESC, hora_reserva DESC, id_reserva DESC
 ")->fetchAll();
+
+$databaseTables = $pdo->query("
+  SELECT name
+  FROM sqlite_master
+  WHERE type = 'table'
+    AND name NOT LIKE 'sqlite_%'
+  ORDER BY name
+")->fetchAll(PDO::FETCH_COLUMN);
+
+$selectedTable = $_GET['tabela'] ?? '';
+$validTable = is_string($selectedTable)
+  && preg_match('/\A[A-Za-z_][A-Za-z0-9_]*\z/', $selectedTable)
+  && in_array($selectedTable, $databaseTables, true);
+
+$tableRows = [];
+$tableColumns = [];
+$tableRowCount = 0;
+
+if ($validTable) {
+  $hiddenColumns = ['password_hash', 'validator_hash', 'selector'];
+  $allTableColumns = $pdo->query('PRAGMA table_info("' . str_replace('"', '""', $selectedTable) . '")')
+    ->fetchAll(PDO::FETCH_ASSOC);
+  $tableColumns = array_values(array_filter(
+    $allTableColumns,
+    static fn(array $column): bool => !in_array(strtolower($column['name']), $hiddenColumns, true)
+  ));
+
+  $countStatement = $pdo->query(
+    'SELECT COUNT(*) FROM "' . str_replace('"', '""', $selectedTable) . '"'
+  );
+  $tableRowCount = (int) $countStatement->fetchColumn();
+
+  if ($tableColumns) {
+    $columnList = implode(', ', array_map(
+      static fn(array $column): string => '"' . str_replace('"', '""', $column['name']) . '"',
+      $tableColumns
+    ));
+    $tableRows = $pdo->query(
+      'SELECT ' . $columnList . ' FROM "' . str_replace('"', '""', $selectedTable) . '" LIMIT 200'
+    )->fetchAll(PDO::FETCH_ASSOC);
+  }
+}
 ?>
 <!DOCTYPE html>
 <html lang="<?= htmlspecialchars($siteLanguage, ENT_QUOTES, 'UTF-8') ?>">
@@ -115,6 +157,76 @@ $reservas = $pdo->query("
         </table>
       </div>
     <?php endif; ?>
+
+    <hr class="my-5">
+
+    <section aria-labelledby="database-title">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+        <div>
+          <h2 id="database-title"><?= site_t('Base de dados', 'Database') ?></h2>
+          <p class="mb-0"><?= site_t('Consulta apenas de leitura das tabelas disponíveis.', 'Read-only view of the available tables.') ?></p>
+        </div>
+      </div>
+
+      <form method="get" class="row g-2 align-items-center mb-4">
+        <div class="col-sm-6 col-md-4">
+          <label for="database-table" class="form-label"><?= site_t('Tabela', 'Table') ?></label>
+          <select id="database-table" name="tabela" class="form-select" onchange="this.form.submit()">
+            <option value=""><?= site_t('Selecionar tabela...', 'Select table...') ?></option>
+            <?php foreach ($databaseTables as $tableName): ?>
+              <option value="<?= htmlspecialchars($tableName, ENT_QUOTES, 'UTF-8') ?>" <?= $validTable && $selectedTable === $tableName ? 'selected' : '' ?>>
+                <?= htmlspecialchars($tableName, ENT_QUOTES, 'UTF-8') ?>
+              </option>
+            <?php endforeach; ?>
+          </select>
+        </div>
+      </form>
+
+      <?php if ($validTable): ?>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h3 class="h5 mb-0"><?= htmlspecialchars($selectedTable, ENT_QUOTES, 'UTF-8') ?></h3>
+          <span class="badge text-bg-secondary">
+            <?= $tableRowCount ?>
+            <?= $tableRowCount === 1 ? site_t('registo', 'record') : site_t('registos', 'records') ?>
+          </span>
+        </div>
+
+        <?php if (!$tableRows): ?>
+          <div class="alert alert-info"><?= site_t('Esta tabela não contém registos.', 'This table contains no records.') ?></div>
+        <?php else: ?>
+          <div class="table-responsive">
+            <table class="table table-striped table-bordered align-middle">
+              <thead>
+                <tr>
+                  <?php foreach ($tableColumns as $column): ?>
+                    <th scope="col"><?= htmlspecialchars($column['name'], ENT_QUOTES, 'UTF-8') ?></th>
+                  <?php endforeach; ?>
+                </tr>
+              </thead>
+              <tbody>
+                <?php foreach ($tableRows as $row): ?>
+                  <tr>
+                    <?php foreach ($tableColumns as $column): ?>
+                      <?php $columnName = $column['name']; ?>
+                      <td>
+                        <?php if ($row[$columnName] === null): ?>
+                          <span class="text-muted">NULL</span>
+                        <?php else: ?>
+                          <?= nl2br(htmlspecialchars((string) $row[$columnName], ENT_QUOTES, 'UTF-8')) ?>
+                        <?php endif; ?>
+                      </td>
+                    <?php endforeach; ?>
+                  </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
+          </div>
+          <?php if ($tableRowCount > 200): ?>
+            <p class="text-muted"><?= site_t('São apresentados os primeiros 200 registos.', 'The first 200 records are shown.') ?></p>
+          <?php endif; ?>
+        <?php endif; ?>
+      <?php endif; ?>
+    </section>
   </main>
 </body>
 </html>
