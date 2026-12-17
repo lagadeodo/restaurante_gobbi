@@ -292,6 +292,34 @@ function database_connection(): PDO
     )
   ");
   $pdo->exec('CREATE INDEX IF NOT EXISTS idx_reserva_data_hora ON RESERVA (data_reserva, hora_reserva)');
+  $pdo->exec("
+    CREATE TABLE IF NOT EXISTS CONFIG_SITE (
+      chave VARCHAR(100) PRIMARY KEY,
+      valor TEXT NOT NULL
+    )
+  ");
+
+  $defaultSettings = [
+    'site_address' => 'Glicínias Plaza, Aveiro, Portugal',
+    'site_map_query' => 'Glicínias Plaza, Aveiro, Portugal',
+    'site_phone' => '974663137',
+    'site_email' => 'restaurantgobbi@email.com',
+    'site_opening_hours' => 'Segunda-feira a sábado: 11:00 - 23:00',
+  ];
+  $settingInsert = $pdo->prepare(
+    'INSERT OR IGNORE INTO CONFIG_SITE (chave, valor) VALUES (:chave, :valor)'
+  );
+  foreach ($defaultSettings as $key => $value) {
+    $settingInsert->execute(['chave' => $key, 'valor' => $value]);
+  }
 
   return $pdo;
+}
+
+function site_setting(PDO $pdo, string $key, string $default = ''): string
+{
+  $statement = $pdo->prepare('SELECT valor FROM CONFIG_SITE WHERE chave = :chave');
+  $statement->execute(['chave' => $key]);
+  $value = $statement->fetchColumn();
+  return $value === false ? $default : (string) $value;
 }

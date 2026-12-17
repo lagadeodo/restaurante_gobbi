@@ -2,6 +2,11 @@
 require_once __DIR__ . '/idioma.php';
 require_once __DIR__ . '/auth.php';
 $currentUser = auth_current_user($pdo);
+$siteAddress = site_setting($pdo, 'site_address', 'Glicínias Plaza, Aveiro, Portugal');
+$siteMapQuery = site_setting($pdo, 'site_map_query', $siteAddress);
+$sitePhone = site_setting($pdo, 'site_phone', '974663137');
+$siteEmail = site_setting($pdo, 'site_email', 'restaurantgobbi@email.com');
+$siteOpeningHours = site_setting($pdo, 'site_opening_hours', 'Segunda-feira a sábado: 11:00 - 23:00');
 
 $categories = $pdo->query("
   SELECT DISTINCT c.id_categoria, c.nome_categoria
@@ -63,8 +68,8 @@ $items = $pdo->query("
     <div class="topbar d-flex align-items-center">
       <div class="container d-flex justify-content-center justify-content-md-between">
         <div class="contact-info d-flex align-items-center">
-          <i class="bi bi-envelope d-flex align-items-center"><a href="mailto:restaurantgobbi@email.com">restaurantgobbi@email.com</a></i>
-          <i class="bi bi-phone d-flex align-items-center ms-4"><a href="tel:+351974663137">974663137</a></i>
+          <i class="bi bi-envelope d-flex align-items-center"><a href="mailto:<?= htmlspecialchars($siteEmail, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($siteEmail, ENT_QUOTES, 'UTF-8') ?></a></i>
+          <i class="bi bi-phone d-flex align-items-center ms-4"><a href="tel:+351<?= htmlspecialchars(preg_replace('/\D/', '', $sitePhone), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($sitePhone, ENT_QUOTES, 'UTF-8') ?></a></i>
         </div>
         <div class="languages d-flex align-items-center">
           <?php site_language_switcher(); ?>
@@ -697,7 +702,7 @@ $items = $pdo->query("
       </div><!-- End Section Title -->
 
       <div class="mb-5" data-aos="fade-up" data-aos-delay="200">
-        <iframe style="border:0; width: 100%; height: 400px;" src="https://www.google.com/maps?q=Glic%C3%ADnias%20Plaza%2C%20Aveiro%2C%20Portugal&amp;output=embed" frameborder="0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe style="border:0; width: 100%; height: 400px;" src="https://www.google.com/maps?q=<?= urlencode($siteMapQuery) ?>&amp;output=embed" frameborder="0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div><!-- End Google Maps -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -709,7 +714,7 @@ $items = $pdo->query("
               <i class="bi bi-geo-alt flex-shrink-0"></i>
               <div>
                 <h3><?= site_t('Localização', 'Location') ?></h3>
-                <p>Glicínias Plaza, Aveiro, Portugal</p>
+                <p><?= htmlspecialchars($siteAddress, ENT_QUOTES, 'UTF-8') ?></p>
               </div>
             </div><!-- End Info Item -->
 
@@ -717,7 +722,7 @@ $items = $pdo->query("
               <i class="bi bi-telephone flex-shrink-0"></i>
               <div>
                 <h3><?= site_t('Horário', 'Opening Hours') ?></h3>
-                <p><?= site_t('Segunda-feira a sábado', 'Monday-Saturday') ?>:<br>11:00 - 23:00</p>
+                <p><?= htmlspecialchars($siteOpeningHours, ENT_QUOTES, 'UTF-8') ?></p>
               </div>
             </div><!-- End Info Item -->
 
@@ -725,7 +730,7 @@ $items = $pdo->query("
               <i class="bi bi-telephone flex-shrink-0"></i>
               <div>
                 <h3><?= site_t('Telefone', 'Call Us') ?></h3>
-                <p><a href="tel:+351974663137">974663137</a></p>
+                <p><a href="tel:+351<?= htmlspecialchars(preg_replace('/\D/', '', $sitePhone), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($sitePhone, ENT_QUOTES, 'UTF-8') ?></a></p>
               </div>
             </div><!-- End Info Item -->
 
@@ -733,7 +738,7 @@ $items = $pdo->query("
               <i class="bi bi-envelope flex-shrink-0"></i>
               <div>
                 <h3><?= site_t('E-mail', 'Email Us') ?></h3>
-                <p><a href="mailto:restaurantgobbi@email.com">restaurantgobbi@email.com</a></p>
+                <p><a href="mailto:<?= htmlspecialchars($siteEmail, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($siteEmail, ENT_QUOTES, 'UTF-8') ?></a></p>
               </div>
             </div><!-- End Info Item -->
 
@@ -788,10 +793,9 @@ $items = $pdo->query("
             <span class="sitename">Gobbi</span>
           </a>
           <div class="footer-contact pt-3">
-            <p>Glicínias Plaza</p>
-            <p>Aveiro, Portugal</p>
-            <p class="mt-3"><strong><?= site_t('Telefone:', 'Phone:') ?></strong> <a href="tel:+351974663137">974663137</a></p>
-            <p><strong><?= site_t('E-mail:', 'Email:') ?></strong> <a href="mailto:restaurantgobbi@email.com">restaurantgobbi@email.com</a></p>
+            <p><?= htmlspecialchars($siteAddress, ENT_QUOTES, 'UTF-8') ?></p>
+            <p class="mt-3"><strong><?= site_t('Telefone:', 'Phone:') ?></strong> <a href="tel:+351<?= htmlspecialchars(preg_replace('/\D/', '', $sitePhone), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($sitePhone, ENT_QUOTES, 'UTF-8') ?></a></p>
+            <p><strong><?= site_t('E-mail:', 'Email:') ?></strong> <a href="mailto:<?= htmlspecialchars($siteEmail, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($siteEmail, ENT_QUOTES, 'UTF-8') ?></a></p>
           </div>
           <div class="social-links d-flex mt-4">
             <a href=""><i class="bi bi-twitter-x"></i></a>

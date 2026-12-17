@@ -163,7 +163,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           <h3><?= site_t('Olá', 'Hello') ?>, <?= htmlspecialchars($user['nome'], ENT_QUOTES, 'UTF-8') ?>!</h3>
           <p><?= site_t('Tem sessão iniciada como', 'You are signed in as') ?> <?= htmlspecialchars($user['email'], ENT_QUOTES, 'UTF-8') ?>.</p>
           <?php if (!empty($user['eh_admin'])): ?>
-            <p><a href="admin-reservas.php"><?= site_t('Consultar reservas', 'View bookings') ?></a></p>
+            <p><a href="admin-reservas.php"><?= site_t('Painel de administração', 'Administration panel') ?></a></p>
           <?php endif; ?>
           <form method="post" action="conta.php">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
